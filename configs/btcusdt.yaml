@@ -1,0 +1,5 @@
+symbol: BTCUSDT
+duration_seconds: 30
+stream: bookTicker
+output: data/raw/btcusdt.parquet
+notice: Public market data only; no credentials and no order submission.

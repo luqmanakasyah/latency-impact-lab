@@ -1,0 +1,8 @@
+rows: 50000
+seed: 42
+capture_id: synthetic-v1
+symbol: BTCUSDT
+start_price: 60000.0
+interval_ns: 1000000
+delays_ms: [0, 0.5, 1, 2, 5, 10]
+decision_stride: 10

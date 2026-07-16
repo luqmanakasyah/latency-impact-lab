@@ -1,0 +1,12 @@
+{
+  "rows": 1000000,
+  "scan_rows_per_second": 538909066.0879446,
+  "group_rows_per_second": 122923937.57992263,
+  "parquet_write_rows_per_second": 20323311.935222927,
+  "parquet_scan_rows_per_second": 82789392.20596415,
+  "join_rows_per_second": 40650087.740498915,
+  "python": "3.11.15",
+  "platform": "Linux-6.8.0-71-generic-x86_64-with-glibc2.39",
+  "polars": "1.42.1",
+  "claim": "Measured on the stated host and row count; no billion-row claim is made."
+}

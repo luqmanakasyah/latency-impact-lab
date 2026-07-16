@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=83", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "latency-impact-lab"
+version = "0.1.0"
+description = "Reproducible post-trade attribution of infrastructure latency to execution quality"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "duckdb>=1.4", "numpy>=2.0", "plotly>=6.0",
+  "polars>=1.30", "psutil>=7.0", "pyarrow>=20", "pydantic>=2.10",
+  "scikit-learn>=1.7", "statsmodels>=0.14", "typer>=0.16", "websockets>=15"
+]
+
+[project.optional-dependencies]
+dev = ["hypothesis>=6", "mypy>=1.15", "pip-audit>=2.9", "pytest>=8", "pytest-cov>=6", "ruff>=0.12", "types-psutil>=7"]
+dashboard = ["streamlit>=1.45"]
+
+[project.scripts]
+latency-lab = "latency_lab.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+exclude = ["dashboard"]
+
+[[tool.mypy.overrides]]
+module = ["plotly.*", "sklearn.*", "statsmodels.*"]
+ignore_missing_imports = true

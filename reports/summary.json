@@ -1,0 +1,146 @@
+{
+  "n_rows": 29988,
+  "n_decisions": 4998,
+  "scenarios": [
+    "baseline",
+    "delay-0.5ms",
+    "delay-1ms",
+    "delay-2ms",
+    "delay-5ms",
+    "delay-10ms"
+  ],
+  "slippage_bps": {
+    "mean": 0.6392701149533683,
+    "p95": 3.052780796183301,
+    "p99": 6.556821924574649
+  },
+  "paired_effects": [
+    {
+      "scenario": "delay-0.5ms",
+      "mean_difference": 0.2227389833950303,
+      "ci_low": 0.20614317312855948,
+      "ci_high": 0.2405235413226593,
+      "n_pairs": 4998,
+      "block_length": 17,
+      "block_length_sensitivity": {
+        "block_10": {
+          "ci_low": 0.20827213041860393,
+          "ci_high": 0.23670564694564825
+        },
+        "block_25": {
+          "ci_low": 0.20165423441613534,
+          "ci_high": 0.2424492789991964
+        }
+      }
+    },
+    {
+      "scenario": "delay-1ms",
+      "mean_difference": 0.2227389833950303,
+      "ci_low": 0.20614317312855948,
+      "ci_high": 0.2405235413226593,
+      "n_pairs": 4998,
+      "block_length": 17,
+      "block_length_sensitivity": {
+        "block_10": {
+          "ci_low": 0.20827213041860393,
+          "ci_high": 0.23670564694564825
+        },
+        "block_25": {
+          "ci_low": 0.20165423441613534,
+          "ci_high": 0.2424492789991964
+        }
+      }
+    },
+    {
+      "scenario": "delay-2ms",
+      "mean_difference": 0.40655119941110035,
+      "ci_low": 0.37515006841744775,
+      "ci_high": 0.43984609755835186,
+      "n_pairs": 4998,
+      "block_length": 17,
+      "block_length_sensitivity": {
+        "block_10": {
+          "ci_low": 0.38021710132323205,
+          "ci_high": 0.4326536841126916
+        },
+        "block_25": {
+          "ci_low": 0.3676560936992642,
+          "ci_high": 0.44298417874989116
+        }
+      }
+    },
+    {
+      "scenario": "delay-5ms",
+      "mean_difference": 0.8239361040362609,
+      "ci_low": 0.75659593972173,
+      "ci_high": 0.8913780560326932,
+      "n_pairs": 4998,
+      "block_length": 17,
+      "block_length_sensitivity": {
+        "block_10": {
+          "ci_low": 0.7638887625712724,
+          "ci_high": 0.8807573210593661
+        },
+        "block_25": {
+          "ci_low": 0.7415265755484373,
+          "ci_high": 0.902496997317268
+        }
+      }
+    },
+    {
+      "scenario": "delay-10ms",
+      "mean_difference": 1.1905831039610077,
+      "ci_low": 1.0854144522537066,
+      "ci_high": 1.3049061145147591,
+      "n_pairs": 4998,
+      "block_length": 17,
+      "block_length_sensitivity": {
+        "block_10": {
+          "ci_low": 1.0868401772391143,
+          "ci_high": 1.2876807840434694
+        },
+        "block_25": {
+          "ci_low": 1.060744096770713,
+          "ci_high": 1.3167422850510526
+        }
+      }
+    }
+  ],
+  "regression": {
+    "target": "slippage_bps",
+    "coefficients": {
+      "const": -0.002527743056449358,
+      "realized_delay_ms": 0.11585913515918093,
+      "spread_bps": -0.30330144031862194,
+      "volatility": 0.7682464431504186,
+      "book_depth": -0.004063776740250052
+    },
+    "p_values": {
+      "const": 0.9803460845481263,
+      "realized_delay_ms": 6.837090219605607e-73,
+      "spread_bps": 0.5213614456861997,
+      "volatility": 7.307942560100023e-11,
+      "book_depth": 0.7261368009142027
+    },
+    "r_squared": 0.14723703514828235,
+    "n_observations": 29988,
+    "covariance_method": "time_block_clustered",
+    "cluster_size": 25,
+    "n_clusters": 200,
+    "delay_feature": "realized_delay_ms"
+  },
+  "ml_ablation": {
+    "market_only_auc": 0.5691148410206658,
+    "market_only_pr_auc": 0.7403888351313481,
+    "market_plus_infrastructure_auc": 0.6575365578893552,
+    "market_plus_infrastructure_pr_auc": 0.7347506874296434,
+    "train_prevalence": 0.5110784837159636,
+    "test_prevalence": 0.6732,
+    "target": "poor_execution",
+    "threshold_bps": 0.23154836531995435,
+    "threshold_source": "training_baseline_only",
+    "embargo_ns": 11000000,
+    "split": "purged_chronological_grouped"
+  },
+  "caveat": "Synthetic aggressive-execution proxies; not live fills or causal proof."
+}
